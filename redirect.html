@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Импорт VPN ключа</title>
+<script>
+const params = new URLSearchParams(window.location.search);
+const app = params.get("app");
+const key = params.get("key");
+if (app && key) {
+    const schemes = {
+    hiddify: "hiddify://import/" + key,
+    v2raytun: "v2raytun://import/" + key
+    };
+    if (schemes[app]) {
+    window.location.href = schemes[app];
+}
+}
+</script>
+</head>
+<body style="background:#1a1a2e;color:#eee;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0">
+<div style="text-align:center;max-width:400px">
+<h2>🔐 Импорт VPN ключа</h2>
+<p>Приложение должно открыться автоматически.</p>
+<p>Если не открылось — нажмите кнопку:</p>
+<button onclick="window.location.href=document.querySelector('script').textContent.match(/schemes\[app\]/)?window.location.href:void(0)" style="padding:12px 24px;font-size:16px;background:#47A98E;color:#fff;border:none;border-radius:8px;cursor:pointer">Открыть приложение</button>
+<p style="margin-top:20px;font-size:14px;color:#999">Или скопируйте ключ вручную из Telegram и вставьте в приложение через «Добавить из буфера обмена»</p>
+</div>
+</body>
+</html>
